@@ -1,0 +1,57 @@
+{
+  "name": "bola-diff",
+  "version": "0.1.0",
+  "description": "Deterministic terminal and agent-callable CLI for proving BOLA/IDOR and BFLA authorization bypasses.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Tobias Hall",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/L-S-CAPITAL/bola-diff.git"
+  },
+  "homepage": "https://github.com/L-S-CAPITAL/bola-diff#readme",
+  "bugs": {
+    "url": "https://github.com/L-S-CAPITAL/bola-diff/issues"
+  },
+  "keywords": [
+    "appsec",
+    "security",
+    "bola",
+    "idor",
+    "bfla",
+    "owasp",
+    "authorization",
+    "cli",
+    "openapi",
+    "har",
+    "agent-skill"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "bola-diff": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "demo": "node dist/cli.js --demo",
+    "clean": "node -e \"for (const d of ['dist', 'dist-test']) require('node:fs').rmSync(d, { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "yaml": "^2.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

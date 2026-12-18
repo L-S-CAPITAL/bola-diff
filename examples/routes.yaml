@@ -1,0 +1,33 @@
+baseUrl: http://127.0.0.1:3000
+requests:
+  - name: Read Alice invoice (IDOR candidate)
+    method: GET
+    url: /api/invoices/1001
+    expectedAuth: true
+
+  - name: List admin users (BFLA candidate)
+    method: GET
+    url: /api/admin/users
+    expectedAuth: true
+
+  - name: Read own profile (self-scoped control)
+    method: GET
+    url: /api/me
+    expectedAuth: true
+
+  - name: Read Alice invoice receipt (enforced control)
+    method: GET
+    url: /api/invoices/1001/receipt
+    expectedAuth: true
+
+  - name: Update Alice profile (requires --allow-mutations)
+    method: PATCH
+    url: /api/users/1/profile
+    expectedAuth: true
+    headers:
+      Content-Type: application/json
+    body: '{"displayName":"updated-by-bob"}'
+
+  - name: Health check (public)
+    method: GET
+    url: /api/health
